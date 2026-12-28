@@ -1,0 +1,27 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001
+      author: payment
+      changes:
+        - createTable:
+            tableName: payment
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+
+              - column:
+                  name: payment_id
+                  type: VARCHAR(50)
+
+              - column:
+                  name: amount
+                  type: DECIMAL(15,2)
+
+              - column:
+                  name: status
+                  type: VARCHAR(20)

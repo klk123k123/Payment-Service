@@ -13,7 +13,18 @@ public class Payment {
     private Long id;
     private String paymentId;
     private BigDecimal amount;
+    @Column(name = "status")
     private String status;
+    @Column(name = "currency")
+    private String currency;
+
+    public String getCurrency() {
+        return currency;
+    }
+
+    public void setCurrency(String currency) {
+        this.currency = currency;
+    }
 
     public BigDecimal getAmount() {
         return amount;

@@ -25,4 +25,20 @@ public class PaymentController {
     public List<Payment> getAllPayments() {
         return paymentService.findAllPayments();
     }
+
+    @GetMapping("/{id}")
+    public Payment getPaymentById(@PathVariable Long id) {
+        return paymentService.getPaymentById(id);
+    }
+
+    @PutMapping("/{id}")
+    public Payment updatePayment(@PathVariable Long id, @RequestBody Payment payment) {
+        return paymentService.updatePayment(id, payment);
+    }
+
+    @DeleteMapping("/{id}")
+    public String deletePayment(@PathVariable Long id) {
+        paymentService.deletePaymentById(id);
+        return "Payment with id " + id + " deleted successfully.";
+    }
 }

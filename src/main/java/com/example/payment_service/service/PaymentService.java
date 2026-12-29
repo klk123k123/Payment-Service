@@ -25,7 +25,7 @@ public class PaymentService {
     public Payment createPayment(Payment payment) {
         payment.setStatus("SUCCESS");
         Payment createdPayment = paymentRepository.save(payment);
-        String message= createdPayment.getPaymentId()+","+createdPayment.getAmount()+","+createdPayment.getStatus();
+        String message= createdPayment.getPaymentId()+","+createdPayment.getAmount()+","+createdPayment.getStatus()+","+createdPayment.getCurrency();
         paymentProducer.sendPayment(message);
         return createdPayment;
     }

@@ -16,6 +16,7 @@ public class PaymentProducer {
     }
 
     public void sendPayment(String message) {
+
         jmsTemplate.convertAndSend("payment.queue", message);
 
         log.info("Message sent to payment queue: {}", message);
